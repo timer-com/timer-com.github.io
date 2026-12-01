@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer-Community // Официальный портал и проекты Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #090b10;
+            --bg-secondary: #111520;
+            --bg-card: rgba(22, 27, 40, 0.75);
+            --border-color: rgba(99, 102, 241, 0.22);
+            --accent-primary: #6366f1;
+            --accent-secondary: #06b6d4;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.09), transparent 28%),
+                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.09), transparent 28%);
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигация */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(9, 11, 16, 0.88);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-secondary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-outline-cyan {
+            border-color: rgba(6, 182, 212, 0.4);
+            color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.08);
+        }
+
+        .btn-outline-cyan:hover {
+            background: rgba(6, 182, 212, 0.18);
+            border-color: var(--accent-secondary);
+        }
+
+        /* Hero секция */
+        .hero {
+            padding: 70px 0 50px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .terminal-window {
+            background: #0d1017;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+
+        .terminal-header {
+            background: #161b26;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .terminal-title {
+            margin-left: auto;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            color: #cbd5e1;
+        }
+
+        .code-line { margin-bottom: 7px; }
+        .prompt { color: var(--success); }
+        .cmd { color: var(--accent-secondary); }
+        .string { color: #f59e0b; }
+        .comment { color: #64748b; }
+
+        /* Секции */
+        section {
+            padding: 45px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '#';
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+        }
+
+        /* Карточки */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(99, 102, 241, 0.55);
+        }
+
+        .card-highlight {
+            border-color: rgba(6, 182, 212, 0.45);
+            background: linear-gradient(145deg, rgba(22, 27, 40, 0.9), rgba(14, 24, 38, 0.85));
+        }
+
+        .card-meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-secondary);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .project-link {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            width: fit-content;
+            transition: all 0.2s ease;
+        }
+
+        .project-link:hover {
+            background: rgba(6, 182, 212, 0.18);
+            border-color: var(--accent-secondary);
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-family: var(--font-mono);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 0;
+            }
+            .nav-content {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span>&gt;_</span> <div>Timer-Community</div>
+            </a>
+            <div class="controls">
+                <a href="https://max.ru/join/wACEfHtuudTGRP0wRZ7R4_srmGlOP5ASNHfnXJtwRno" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    🚀 Вступить в комьюнити
+                </a>
+                <a href="mailto:timer.com484@gmail.com" class="btn btn-outline-cyan">
+                    ✉️ timer.com484@gmail.com
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Секция -->
+        <section class="hero">
+            <div>
+                <div class="badge">Основатель: Timer • Est. 31.12.2025</div>
+                <h1>Timer-Community: пишем код будущего вместе</h1>
+                <p class="hero-desc">
+                    Я — <strong>Timer</strong>, создатель и руководитель открытого сообщества программистов <strong>Timer-Community</strong> (основано 31 декабря 2025 года). Мы объединяем новичков и опытных разработчиков для совместного создания общедоступных сайтов, игр, ОС, ИИ-ассистентов и собственных языков программирования.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://max.ru/join/wACEfHtuudTGRP0wRZ7R4_srmGlOP5ASNHfnXJtwRno" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        🚀 Вступить в комьюнити (MAX)
+                    </a>
+                    <a href="https://timer-com.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cyan">
+                        🌐 Портал timer-com.github.io
+                    </a>
+                    <a href="https://github.com/timer-com/TC-Triton.programming-languge" target="_blank" rel="noopener noreferrer" class="btn">
+                        ⚡ GitHub: timer-com
+                    </a>
+                </div>
+                <div class="tags">
+                    <span class="tag">TC-Triton (.tn)</span>
+                    <span class="tag">Timos OS</span>
+                    <span class="tag">3D Web / JS</span>
+                    <span class="tag">AI Prompting</span>
+                    <span class="tag">Open Source</span>
+                </div>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                    <div class="terminal-title">triton-sandbox — profile.tn</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="code-line"><span class="comment"># Скрипт профиля на языке TC-Triton</span></div>
+                    <div class="code-line"><span class="cmd">переменная</span> ник = <span class="string">"Timer"</span></div>
+                    <div class="code-line"><span class="cmd">переменная</span> комьюнити = <span class="string">"Timer-Community"</span></div>
+                    <div class="code-line"><span class="cmd">переменная</span> основано = <span class="string">"31.12.2025"</span></div>
+                    <div class="code-line"><span class="cmd">переменная</span> проекты = <span class="cmd">массив_создать</span>(</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="string">"Язык TC-Triton"</span>,</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="string">"ОС Timos"</span>,</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="string">"Neo-Sity 3D v8.2"</span>,</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="string">"ИИ Тимер"</span></div>
+                    <div class="code-line">)</div>
+                    <div class="code-line"><span class="prompt">вывод</span>(<span class="string">"Добро пожаловать в "</span> + комьюнити)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Мои проекты и разработки -->
+        <section>
+            <div class="section-header">
+                <h2>Разработки и проекты</h2>
+                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">// Релизы Timer & Timer-Community</span>
+            </div>
+
+            <div class="grid-2">
+                <!-- Проект 1: TC-Triton -->
+                <article class="card card-highlight">
+                    <div>
+                        <div class="card-meta">
+                            <span>Язык программирования • .tn</span>
+                            <span>GitHub</span>
+                        </div>
+                        <h3>🔱 TC-Triton Programming Language</h3>
+                        <p>
+                            Высокоуровневый интерпретируемый язык программирования с русскоязычным синтаксисом, вдохновлённый Python. Работает через транспиляцию в JS в реальном времени и включает веб-песочницу (Sandbox), виртуальный терминал и библиотеку из 50 встроенных функций.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">Transpiler</span>
+                            <span class="tag">Русский синтаксис</span>
+                            <span class="tag">HTML5 / JS</span>
+                            <span class="tag">Sandbox</span>
+                        </div>
+                        <a href="https://github.com/timer-com/TC-Triton.programming-languge" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Открыть репозиторий на GitHub ↗
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Проект 2: Neo-Sity 3D v8.2 -->
+                <article class="card card-highlight">
+                    <div>
+                        <div class="card-meta">
+                            <span>3D Игра • Симулятор</span>
+                            <span>Версия 8.2</span>
+                        </div>
+                        <h3>❄️ TC Neo-Sity 3D: Новогодняя версия</h3>
+                        <p>
+                            Браузерный 3D-мегаполис от Timer-Community с открытым миром и экономикой. Игрокам доступны работа, бизнес, банк, биржа, покупка домов, авто и вертолётов, тюнинг, валюта MTC и полноценное управление от 1-го и 3-го лица.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">3D Engine</span>
+                            <span class="tag">GameDev</span>
+                            <span class="tag">WebGL / JS</span>
+                            <span class="tag">Open World</span>
+                        </div>
+                        <a href="https://timer-com.github.io/TC-NEo-sity-v-8.2/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Запустить Neo-Sity 3D в браузере ↗
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Проект 3: Сайт школы СОлНЦе -->
+                <article class="card">
+                    <div>
+                        <div class="card-meta">
+                            <span>Веб-разработка • Образование</span>
+                            <span>Казань</span>
+                        </div>
+                        <h3>🏆 Портал МАОУ «СОШИ «СОлНЦе»</h3>
+                        <p>
+                            Официальный веб-интерфейс для Специализированного Олимпиадно-Научного Центра г. Казани. Включает интерактивные олимпиадные задачи с разбором, информацию о приёмной кампании, преподавателях, кружках и онлайн-анкету регистрации на вступительные тесты.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">Frontend</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Интерактив</span>
+                            <span class="tag">GitHub Pages</span>
+                        </div>
+                        <a href="https://solnce-shkola.github.io/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Перейти на сайт solnce-shkola ↗
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Проект 4: ОС Timos -->
+                <article class="card">
+                    <div>
+                        <div class="card-meta">
+                            <span>Системное ПО • T-Community</span>
+                            <span>В разработке</span>
+                        </div>
+                        <h3>💿 Операционная система Timos</h3>
+                        <p>
+                            Собственная операционная система, разрабатываемая в экосистеме T-Community / Timer-Community. Проект направлен на создание легкой, кастомизируемой рабочей среды с глубокой интеграцией инструментов разработчика.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">OS Dev</span>
+                            <span class="tag">Timos</span>
+                            <span class="tag">T-Community</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Секция: События, ИИ и Комьюнити -->
+        <section>
+            <div class="section-header">
+                <h2>Экосистема, ИИ и мероприятия</h2>
+                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">// Активности Timer-Community</span>
+            </div>
+
+            <div class="grid-2">
+                <!-- Олимпиада -->
+                <article class="card">
+                    <div>
+                        <div class="card-meta">
+                            <span>📅 Событие • 21 января 2027 года</span>
+                            <span>Скоро</span>
+                        </div>
+                        <h3>🧠 Математическая олимпиада «Высший уровень»</h3>
+                        <p>
+                            Масштабное интеллектуальное соревнование, организованное Timer-Community. Участников ждут задачи на логику, нестандартное мышление и алгоритмическую математику. Анонсы и регистрация публикуются в нашем канале.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">Математика</span>
+                            <span class="tag">Алгоритмы</span>
+                            <span class="tag">21.01.2027</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ИИ Тимер и канал MAX -->
+                <article class="card">
+                    <div>
+                        <div class="card-meta">
+                            <span>AI & Сообщество</span>
+                            <span>MAX / GitHub</span>
+                        </div>
+                        <h3>🤖 ИИ-ассистент «Тимер» и канал в MAX</h3>
+                        <p>
+                            Разработка и тонкая настройка системных промптов для ИИ-ассистента «Тимер» от лица Timer-Community. Также у нас работает канал в мессенджере MAX, где проходят анонсы, обсуждения кода и аукционы на игровые предметы и права на программы.
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span class="tag">AI Тимер</span>
+                            <span class="tag">Prompt Engineering</span>
+                            <span class="tag">Мессенджер MAX</span>
+                            <span class="tag">Аукционы ПО</span>
+                        </div>
+                        <a href="https://max.ru/join/wACEfHtuudTGRP0wRZ7R4_srmGlOP5ASNHfnXJtwRno" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Присоединиться в MAX ↗
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section>
+            <div class="section-header">
+                <h2>Ресурсы и связь</h2>
+            </div>
+            <div class="card" style="flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h3 style="margin-bottom: 4px;">Присоединяйся к Timer-Community</h3>
+                    <p style="margin-bottom: 0;">Открыты для всех, у кого горят глаза: от новичков до опытных инженеров.</p>
+                </div>
+                <div class="tags">
+                    <a href="https://max.ru/join/wACEfHtuudTGRP0wRZ7R4_srmGlOP5ASNHfnXJtwRno" target="_blank" rel="noopener noreferrer" class="project-link">Вступить в комьюнити (MAX) ↗</a>
+                    <a href="mailto:timer.com484@gmail.com" class="project-link">Почта: timer.com484@gmail.com ↗</a>
+                    <a href="https://timer-com.github.io" target="_blank" rel="noopener noreferrer" class="project-link">Сайт: timer-com.github.io ↗</a>
+                    <a href="https://github.com/timer-com" target="_blank" rel="noopener noreferrer" class="project-link">GitHub: @timer-com ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <span>Timer-Community • Основано 31 декабря 2025 года • Создатель и владелец: Timer • timer.com484@gmail.com</span>
+        </div>
+    </footer>
+</body>
+</html>
